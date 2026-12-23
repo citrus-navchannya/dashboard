@@ -1402,17 +1402,113 @@ button.rgn{min-width:28px;height:24px;font-size:13px}
 @media(max-width:860px){.fch-wrap>.fch-sw{max-width:calc(100% - 24px)}}
 </style>
 <style>
-.ld-card .ld-sub{color:#c9cdd6;font-size:14px;line-height:1.45;margin:0}
-.ld-card .btn{width:100%}
-.ld-card .ld-or{display:flex;align-items:center;gap:10px;width:100%;color:var(--muted);font-size:12px;margin:4px 0}
-.ld-card .ld-or:before,.ld-card .ld-or:after{content:"";flex:1;height:1px;background:var(--line2)}
+body.login{background:#0b0d12}
+.ld-page{position:relative;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;overflow:hidden;isolation:isolate}
+.ld-page:before{content:"";position:absolute;inset:-20%;z-index:-2;background:
+ radial-gradient(42% 38% at 50% 0%,rgba(255,122,26,.28),transparent 70%),
+ radial-gradient(30% 30% at 85% 85%,rgba(255,160,74,.12),transparent 70%),
+ radial-gradient(28% 28% at 10% 80%,rgba(255,122,26,.08),transparent 70%),#0b0d12}
+.ld-page:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.35;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 40%,#000,transparent);mask-image:radial-gradient(ellipse 60% 55% at 50% 40%,#000,transparent)}
+.ld-card{width:min(420px,100%);display:grid;justify-items:center;text-align:center;gap:14px;padding:34px 30px 26px;border-radius:26px;background:linear-gradient(180deg,rgba(26,29,38,.82),rgba(16,18,24,.88));border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,122,26,.06),inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:ldin .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes ldin{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.ld-logo{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#ffa04a,#ff7a1a 60%,#e8600a);color:#fff;font:800 32px/1 var(--head,inherit);box-shadow:0 12px 30px rgba(255,122,26,.45),inset 0 1px 1px rgba(255,255,255,.4)}
+.ld-brand{font-size:12px;font-weight:700;letter-spacing:.22em;color:#ffa04a;text-transform:uppercase;margin-top:2px}
+.ld-card h1{margin:0;font:800 30px/1.1 var(--head,inherit);color:#fff;letter-spacing:-.01em}
+.ld-sub{color:#aeb4c0;font-size:14.5px;line-height:1.5;margin:0;max-width:320px}
+.ld-tg{width:100%;height:52px;border:0;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font:700 15.5px/1 inherit;font-family:inherit;color:#fff;background:linear-gradient(135deg,#2aabee,#229ed9);box-shadow:0 10px 26px rgba(34,158,217,.35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s,box-shadow .2s;margin-top:6px}
+.ld-tg:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(34,158,217,.5)}
+.ld-tg:active{transform:scale(.98)}
+.ld-tg svg{width:22px;height:22px}
+.ld-or{display:flex;align-items:center;gap:12px;width:100%;color:#7d8494;font-size:12px;font-weight:600;margin:2px 0}
+.ld-or:before,.ld-or:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.1)}
 .ld-code{display:flex;gap:8px;width:100%}
-.ld-code input{flex:1;min-width:0;height:46px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.06);color:#fff;font:700 20px/1 var(--head);letter-spacing:.3em;text-align:center}
-.ld-msg{min-height:18px;font-size:13px;color:#ffb27a}
+.ld-code input{flex:1;min-width:0;height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#fff;font:700 22px/1 var(--head,inherit);letter-spacing:.35em;text-align:center;padding-left:.35em;transition:border-color .2s,background .2s}
+.ld-code input::placeholder{color:#4b5160;letter-spacing:.35em}
+.ld-code input:focus{outline:0;border-color:#ff7a1a;background:rgba(255,122,26,.06);box-shadow:0 0 0 4px rgba(255,122,26,.15)}
+.ld-code button{height:50px;padding:0 20px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;font:700 14.5px/1 inherit;font-family:inherit;cursor:pointer;transition:background .2s,border-color .2s}
+.ld-code button:hover{background:rgba(255,122,26,.14);border-color:rgba(255,160,74,.5)}
+.ld-msg{min-height:18px;font-size:13px;font-weight:600;color:#ffb27a}
 .ld-msg.ok{color:#7ee2a1}
-.ld-spin{width:28px;height:28px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:var(--or);animation:ldspin 0.9s linear infinite}
+.ld-hint{font-size:12.5px;color:#7d8494;line-height:1.5}
+.ld-hint b{color:#c9cdd6;font-weight:600}
+.ld-feats{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:6px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07);width:100%}
+.ld-feats span{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#9aa1ae;font-weight:600}
+.ld-feats svg{width:15px;height:15px;color:#ffa04a}
+.ld-spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.12);border-top-color:#ff7a1a;animation:ldspin .9s linear infinite;margin:6px 0}
 @keyframes ldspin{to{transform:rotate(360deg)}}
-.ld-foot{font-size:11.5px;color:var(--muted);line-height:1.4}
+.ld-copy{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:11.5px;color:#5c6270}
+@media(max-width:480px){.ld-card{padding:28px 20px 22px;border-radius:22px}.ld-card h1{font-size:26px}.ld-feats{gap:12px}}
+@media(prefers-reduced-motion:reduce){.ld-card{animation:none}}
+</style>
+<style>
+/* світла тема з фоном-картинкою */
+body.login{background:#fefefe}
+.ld-page{place-items:center start;padding:24px clamp(16px,8vw,140px)}
+.ld-page:before{inset:0;background:#fefefe url(login.jpg) right center/cover no-repeat}
+.ld-page:after{display:none}
+.ld-card{background:rgba(255,255,255,.78);border:1px solid rgba(20,24,35,.08);box-shadow:0 30px 70px rgba(20,24,35,.12),0 2px 6px rgba(20,24,35,.05);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
+.ld-brand{color:#e8600a}
+.ld-card h1{color:#14171f}
+.ld-sub{color:#5a6170}
+.ld-or{color:#8a909c}.ld-or:before,.ld-or:after{background:rgba(20,24,35,.1)}
+.ld-code input{background:#fff;border-color:rgba(20,24,35,.14);color:#14171f}
+.ld-code input::placeholder{color:#c3c7cf}
+.ld-code input:focus{background:#fff}
+.ld-code button{background:#14171f;border-color:#14171f;color:#fff}
+.ld-code button:hover{background:#ff7a1a;border-color:#ff7a1a}
+.ld-msg{color:#d4570a}.ld-msg.ok{color:#15803d}
+.ld-hint{color:#7a808c}.ld-hint b{color:#14171f}
+.ld-feats{border-top-color:rgba(20,24,35,.08)}.ld-feats span{color:#5a6170}.ld-feats svg{color:#ff7a1a}
+.ld-spin{border-color:rgba(20,24,35,.1);border-top-color:#ff7a1a}
+.ld-copy{color:#9aa0ab;left:clamp(16px,8vw,140px);right:auto;text-align:left}
+@media(max-width:900px){.ld-page{place-items:end center;padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
+ .ld-page:before{background-position:68% 0;background-size:auto 46%;background-color:#fefefe}
+ .ld-card{background:rgba(255,255,255,.93)}
+ .ld-copy{display:none}}
+</style>
+
+<style>
+/* v3: центр, крупний логотип, без переповнення */
+.ld-page{place-items:center;padding:clamp(12px,3vh,32px) 16px;min-height:100vh;min-height:100dvh}
+.ld-page:before{background:#fefefe url(login.jpg) right center/cover no-repeat}
+.ld-card{width:min(440px,100%);gap:clamp(8px,1.6vh,14px);padding:clamp(20px,3.6vh,36px) clamp(20px,3vw,34px) clamp(16px,2.6vh,26px);background:rgba(255,255,255,.86);max-height:calc(100dvh - 24px);overflow:auto}
+.ld-logo{display:none}
+.ld-mark{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.2vh,12px)}
+.ld-mark i{width:clamp(76px,12vh,112px);height:clamp(76px,12vh,112px);border-radius:28%;display:grid;place-items:center;background:linear-gradient(145deg,#ffa04a,#ff7a1a 55%,#e8600a);color:#fff;font:800 clamp(42px,7vh,64px)/1 var(--head,inherit);font-style:normal;box-shadow:0 16px 40px rgba(255,122,26,.45),inset 0 2px 2px rgba(255,255,255,.4)}
+.ld-mark b{font:900 clamp(30px,5vh,44px)/1 var(--head,inherit);letter-spacing:.08em;color:#ff7a1a;text-transform:uppercase}
+.ld-brand{display:none}
+.ld-card h1{font-size:clamp(19px,2.6vh,24px);font-weight:700;color:#14171f}
+.ld-sub{font-size:clamp(13px,1.7vh,14.5px)}
+.ld-tg{height:clamp(44px,6vh,52px);margin-top:2px}
+.ld-code input,.ld-code button{height:clamp(44px,6vh,50px)}
+.ld-msg:empty{display:none}
+.ld-feats{padding-top:clamp(10px,1.6vh,16px);margin-top:0}
+.ld-copy{display:none}
+@media(max-width:900px){.ld-page{place-items:center}.ld-page:before{background-position:68% 0;background-size:auto 40%}.ld-card{background:rgba(255,255,255,.94)}}
+</style>
+<style>
+/* v4: більший блок */
+.ld-card{width:min(540px,100%);gap:clamp(10px,1.9vh,18px);padding:clamp(24px,4.4vh,46px) clamp(22px,3.4vw,46px) clamp(20px,3.4vh,34px);border-radius:30px}
+.ld-mark i{width:clamp(84px,14vh,128px);height:clamp(84px,14vh,128px);font-size:clamp(48px,8vh,74px)}
+.ld-mark b{font-size:clamp(34px,6vh,52px)}
+.ld-card h1{font-size:clamp(21px,3.1vh,28px)}
+.ld-sub{font-size:clamp(14px,2vh,16.5px);max-width:400px}
+.ld-tg{height:clamp(50px,7.4vh,62px);font-size:clamp(15.5px,2.1vh,18px);border-radius:16px}
+.ld-tg svg{width:26px;height:26px}
+.ld-code input,.ld-code button{height:clamp(50px,7vh,58px);border-radius:16px}
+.ld-code input{font-size:clamp(22px,3vh,26px)}
+.ld-code button{font-size:16px;padding:0 26px}
+.ld-or{font-size:13px}
+.ld-hint{font-size:clamp(12.5px,1.8vh,14px)}
+.ld-feats span{font-size:clamp(12px,1.7vh,13.5px)}.ld-feats svg{width:17px;height:17px}
+</style>
+<style>
+/* v6: фон на весь екран на телефоні */
+@media(max-width:900px){
+ .ld-page:before{background:#fefefe url(login.jpg) 74% center/cover no-repeat}
+ .ld-page:after{display:block;opacity:1;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.08) 45%,rgba(255,255,255,.45) 100%);-webkit-mask-image:none;mask-image:none}
+ .ld-card{background:rgba(255,255,255,.82);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:0 24px 60px rgba(120,50,0,.18),0 2px 8px rgba(20,24,35,.06)}
+}
 </style>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="config.js"></script>
@@ -1424,38 +1520,44 @@ document.body.classList.add('login');
 try{if(localStorage.getItem('citrus-theme')==='light')document.documentElement.classList.add('light')}catch(e){}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function api(o){return fetch(CFG.API,{method:'POST',body:JSON.stringify(o),redirect:'follow'}).then(function(r){return r.json()})}
-function getTok(){try{var t=JSON.parse(localStorage.getItem(TK)||'null');if(t&&t.exp>Date.now())return t.token}catch(e){}return null}
-function setTok(t,exp){try{localStorage.setItem(TK,JSON.stringify({token:t,exp:exp}))}catch(e){}}
-function clearTok(){try{localStorage.removeItem(TK)}catch(e){}}
-function card(inner){app.innerHTML='<div class="bgimg"></div><div class="auth"><div class="auth-card ld-card"><div class="auth-logo">Ц</div><span class="kick">ЦИТРУС · робочий дашборд</span>'+inner+'</div></div>'}
+function getTok(){try{var t=JSON.parse(sessionStorage.getItem(TK)||'null');if(t&&t.exp>Date.now())return t.token}catch(e){}return null}
+function setTok(t,exp){try{sessionStorage.setItem(TK,JSON.stringify({token:t,exp:exp}))}catch(e){}}
+function clearTok(){try{sessionStorage.removeItem(TK)}catch(e){}}
+var IC={tg:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.6 18.7 19.7c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.3 13.4 1.5 11.9c-1-.3-1.1-1 .2-1.5L20.5 3.2c.9-.3 1.6.2 1.4 1.4z"/></svg>',lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',ph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>'};
+function card(inner){app.innerHTML='<main class="ld-page"><div class="ld-card"><div class="ld-mark" aria-label="Цитрус"><i aria-hidden="true">Ц</i><b>Цитрус</b></div>'+inner+'</div><div class="ld-copy">Робочий дашборд · лише для співробітників</div></main>'}
 function wait(t){card('<div class="ld-spin" aria-hidden="true"></div><p class="ld-sub">'+esc(t||'Завантаження…')+'</p>')}
 var pollT=null;
 function showLogin(msg){
  if(pollT){clearInterval(pollT);pollT=null}
- card('<h1>Вхід</h1><p class="ld-sub">Увійдіть через Telegram — без паролів. Доступ мають лише співробітники зі списку.</p>'+
- '<button class="btn pri" id="ldTg" type="button">Увійти через Telegram</button>'+
- '<div class="ld-or">або код з бота</div>'+
- '<form class="ld-code" id="ldCodeF" autocomplete="off"><input id="ldCode" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="••••••" aria-label="Код із бота"><button class="btn sec" type="submit">Увійти</button></form>'+
+ if(MOB){var link='https://t.me/'+CFG.BOT+'?startapp=m';
+  card('<h1>Робочий дашборд</h1><p class="ld-sub">На телефоні дашборд відкривається прямо в Telegram — вхід через Face ID.</p>'+
+  '<a class="ld-tg" id="ldOpen" href="'+link+'" style="text-decoration:none">'+IC.tg+'Відкрити в Telegram</a>'+
+  '<div class="ld-msg" id="ldMsg" role="status">'+esc(msg||'')+'</div>'+
+  '<div class="ld-hint">Якщо Telegram не відкрився сам — натисніть кнопку вище.</div>');
+  if(!msg)setTimeout(function(){location.href=link},300);
+  return}
+ card('<h1>Робочий дашборд</h1><p class="ld-sub">Показники, задачі, графік і рейтинги вашої команди — в одному місці.</p>'+
+ '<button class="ld-tg" id="ldTg" type="button">'+IC.tg+'Увійти через Telegram</button>'+
  '<div class="ld-msg" id="ldMsg" role="status">'+esc(msg||'')+'</div>'+
- '<div class="ld-foot">Код: напишіть боту @'+esc(CFG.BOT)+' команду /code — він діє 5 хвилин.<br>На компʼютері сесія діє 12 годин.</div>');
+ '<div class="ld-hint">Натисніть кнопку — на телефоні відкриється <b>@'+esc(CFG.BOT)+'</b>, підтвердіть вхід через Face ID.</div>'+
+ '<div class="ld-feats"><span>'+IC.lock+'Без паролів і кодів</span><span>'+IC.eye+'Тільки ваші дані</span><span>'+IC.ph+'Телефон і ПК</span></div>');
  document.getElementById('ldTg').onclick=tgLogin;
- document.getElementById('ldCodeF').onsubmit=function(e){e.preventDefault();var c=document.getElementById('ldCode').value.replace(/\D/g,'');if(c.length!==6){say('Код — 6 цифр');return}
-  say('Перевіряю…',1);api({a:'code',code:c}).then(got).catch(function(){say('Немає звʼязку з сервером')})};
+
 }
 function say(t,ok){var m=document.getElementById('ldMsg');if(m){m.textContent=t;m.className='ld-msg'+(ok?' ok':'')}}
 function tgLogin(){
  say('Створюю запит…',1);
  api({a:'nonce'}).then(function(r){
   if(!r.ok){say(r.err||'Помилка');return}
-  var url='https://t.me/'+CFG.BOT+'?start=L_'+r.nonce;window.open(url,'_blank','noopener');
-  say('Підтвердіть вхід у Telegram — кнопка «Так, це я». Чекаю…',1);
+  var url='https://t.me/'+CFG.BOT+'?startapp=c'+r.nonce;window.open(url,'_blank','noopener');
+  say('Підтвердіть вхід у Telegram на телефоні через Face ID. Чекаю…',1);
   var n=0;pollT=setInterval(function(){
    if(++n>72){clearInterval(pollT);pollT=null;say('Час вийшов. Спробуйте ще раз.');return}
    api({a:'poll',nonce:r.nonce}).then(function(p){if(p.ok&&p.token){clearInterval(pollT);pollT=null;got(p)}else if(p.err==='denied'){clearInterval(pollT);pollT=null;say('Вхід скасовано в Telegram.')}}).catch(function(){})
   },2500);
  }).catch(function(){say('Немає звʼязку з сервером')});
 }
-function got(r){if(!r.ok){say(r.err||'Не вдалося увійти');var ci=document.getElementById('ldCode');if(ci){ci.value='';ci.focus()}return}setTok(r.token,r.exp);load()}
+function got(r){if(!r.ok){say(r.err||'Не вдалося увійти');return}setTok(r.token,r.exp);load()}
 function logout(){var t=getTok();clearTok();if(t)api({a:'logout',token:t}).catch(function(){});
  var tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.initData){tg.close();return}location.reload()}
 function load(){
@@ -1470,12 +1572,74 @@ function load(){
   document.body.appendChild(s);
  }).catch(function(){showLogin('Немає звʼязку з сервером. Перевірте інтернет.')});
 }
+var FAIL={nobio:'Telegram не має доступу до Face ID / відбитка на цьому телефоні. На компʼютері — відкрийте сайт дашборда в браузері.',old:'Оновіть Telegram до останньої версії — потрібна підтримка Face ID.',denied:'Ви не дозволили Telegram використовувати Face ID. Дозвольте доступ, щоб увійти.',fail:'Face ID не підтверджено. Спробуйте ще раз.',bio:'Face ID на цьому телефоні не збігається з тим, що підключали раніше. Зверніться до свого ТУ, щоб скинути прив’язку.',unknown:'Вас немає у списку співробітників.',blocked:'Доступ вимкнено. Зверніться до свого ТУ.',expired:'Запит застарів. Натисніть «Увійти» на сайті ще раз.',nostores:'Ваші магазини ще не додані в дашборд. Зверніться до адміністратора.'};
+var IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+var MOB=/iPhone|iPad|iPod|Android|Mobile/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var HOWTO={nobio:IOS?'Як увімкнути: Налаштування iPhone → Face ID і код-пароль → «Інші програми» → увімкніть Telegram. Потім поверніться й натисніть «Спробувати ще раз».':'Як увімкнути: Налаштування телефона → Безпека → Відбиток пальця (або Розпізнавання обличчя) — додайте відбиток. Потім поверніться й натисніть «Спробувати ще раз».',
+ denied:'Натисніть «Дозволити Face ID» нижче й увімкніть перемикач біометрії для цього бота.'};
+function stop(code,extra){
+ var bm=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.BiometricManager;
+ card('<h1>Вхід не виконано</h1><p class="ld-sub">'+esc(FAIL[code]||'Не вдалося увійти. Закрийте й відкрийте дашборд ще раз.')+(extra?'<br><br>'+esc(extra):'')+'</p>'+
+  (HOWTO[code]?'<p class="ld-hint" style="text-align:left;background:rgba(255,122,26,.08);border-radius:12px;padding:10px 12px">'+esc(HOWTO[code])+'</p>':'')+
+  (code==='denied'&&bm?'<button class="ld-tg" id="ldSet" type="button">🔐 Дозволити Face ID</button>':'')+
+  '<button class="ld-tg" id="ldRe" type="button" style="'+(code==='denied'?'background:#14171f;box-shadow:none':'')+'">Спробувати ще раз</button>');
+ var b=document.getElementById('ldSet');
+ if(b)b.onclick=function(){
+  try{
+   if(!bm.isAccessRequested){bm.requestAccess({reason:'Вхід у робочий дашборд Цитрус'},function(ok){if(ok)location.reload()});return}
+   bm.openSettings();
+  }catch(e){}
+ };
+ var r=document.getElementById('ldRe');if(r)r.onclick=function(){location.reload()}}
+function bmInit(bm,cb){if(bm.isInited){cb();return}var done=false;var t=setTimeout(function(){if(!done){done=true;cb()}},4000);bm.init(function(){if(!done){done=true;clearTimeout(t);cb()}})}
+function bmReady(bm){return new Promise(function(res,rej){bmInit(bm,function(){
+ if(!bm.isBiometricAvailable){rej('nobio');return}
+ if(bm.isAccessGranted){res();return}
+ bm.requestAccess({reason:'Вхід у робочий дашборд Цитрус'},function(ok){ok?res():rej('denied')})})})}
+function bmAuth(bm){return new Promise(function(res,rej){
+ if(!bm.isBiometricTokenSaved){res('');return}
+ bm.authenticate({reason:'Підтвердіть, що це ви'},function(ok,token){ok&&token?res(token):rej('fail')})})}
+function bmSave(bm,secret){return new Promise(function(res,rej){bm.updateBiometricToken(secret,function(ok){ok?res():rej('fail')})})}
+function faceLogin(tg,conf){
+ var bm=tg.BiometricManager;if(!bm||!bm.init){stop('old');return}
+ var call=function(token){return api(conf?{a:'confirm',initData:tg.initData,bio:token,dev:bm.deviceId,nonce:conf}:{a:'tg',initData:tg.initData,bio:token,dev:bm.deviceId})};
+ var done=function(r){
+  if(conf){card('<h1>✅ Вхід підтверджено</h1><p class="ld-sub">Поверніться у браузер — дашборд відкриється автоматично.</p>');setTimeout(function(){try{tg.close()}catch(e){}},1800);return}
+  setTok(r.token,r.exp);load()};
+ bmReady(bm).then(function(){return bmAuth(bm)}).then(function(token){return call(token)}).then(function(r){
+  if(r.ok)return done(r);
+  if(r.err!=='enroll')return stop(r.err,r.err==='unknown'?'Ваш Telegram ID: '+(r.tid||'—')+' — передайте його своєму ТУ.':'');
+  wait('Підключаю Face ID до цього телефона…');
+  return bmSave(bm,r.enroll).then(function(){return bmAuth(bm)}).then(call).then(function(r2){r2.ok?done(r2):stop(r2.err)});
+ }).catch(function(e){stop(typeof e==='string'?e:'')});
+}
+var LOADER_V='12230852';
 function start(){
+ fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+  if(j&&j.v&&String(j.v)!==LOADER_V){var cm=location.search.match(/[?&]c=([A-Za-z0-9]+)/);location.replace(location.pathname+'?v='+j.v+(cm?'&c='+cm[1]:''));return}
+  CFG.V=LOADER_V;start2()}).catch(function(){start2()})}
+function start2(){
  if(!CFG.API||!CFG.BOT){card('<p class="ld-sub">Не налаштовано config.js</p>');return}
  var tg=window.Telegram&&Telegram.WebApp;
  if(tg&&tg.initData){tg.ready();try{tg.expand()}catch(e){}
-  wait('Входжу через Telegram…');
-  api({a:'tg',initData:tg.initData}).then(function(r){if(r.ok){setTok(r.token,r.exp);load()}else card('<h1>Немає доступу</h1><p class="ld-sub">'+esc(r.err==='unknown'?'Вас немає у списку співробітників. Ваш Telegram ID: '+(r.tid||'—')+' — передайте його своєму ТУ.':'Не вдалося перевірити вхід. Закрийте й відкрийте дашборд ще раз.')+'</p>')}).catch(function(){card('<p class="ld-sub">Немає звʼязку з сервером.</p>')});
+  var sp=(tg.initDataUnsafe&&tg.initDataUnsafe.start_param)||'';
+  var conf=(sp.charAt(0)==='c'?sp.slice(1):'')||(location.search.match(/[?&]c=([A-Za-z0-9]+)/)||[])[1];
+  if(conf){
+   var bm=tg.BiometricManager;
+   var ask=function(){card('<h1>Вхід на компʼютері</h1><p class="ld-sub">Хтось щойно натиснув «Увійти через Telegram» на сайті дашборда. Це ви?</p><p class="ld-hint" style="text-align:left;background:rgba(220,38,38,.07);border-radius:12px;padding:10px 12px">⚠️ Не підтверджуйте, якщо посилання вам хтось надіслав — так шахраї отримують доступ.</p><button class="ld-tg" id="ldYes" type="button">🔐 Так, це я — Face ID</button><button class="ld-tg" id="ldNo" type="button" style="background:#14171f;box-shadow:none">Ні, це не я</button>');
+    document.getElementById('ldYes').onclick=function(){wait('Перевірка Face ID…');faceLogin(tg,conf)};
+    document.getElementById('ldNo').onclick=function(){try{tg.close()}catch(e){}}};
+   var push=function(){wait('Надсилаю запит на телефон…');
+    api({a:'push',initData:tg.initData,nonce:conf}).then(function(r){
+     if(!r.ok){stop(r.err==='send'?'':r.err);return}
+     card('<h1>📱 Підтвердіть на телефоні</h1><p class="ld-sub">Ми надіслали повідомлення в Telegram. Відкрийте його <b>на телефоні</b> й натисніть «🔐 Підтвердити Face ID».</p><p class="ld-hint">Після підтвердження сайт у браузері відкриється сам. Це вікно можна закрити.</p><button class="ld-tg" id="ldCl" type="button" style="background:#14171f;box-shadow:none">Закрити</button>');
+     document.getElementById('ldCl').onclick=function(){try{tg.close()}catch(e){}};
+    }).catch(function(){stop('')})};
+   if(!bm||!bm.init){push();return}
+   bmInit(bm,function(){bm.isBiometricAvailable?ask():push()});
+   return}
+  wait('Перевірка Face ID…');
+  faceLogin(tg,conf);
   return}
  load();
 }
